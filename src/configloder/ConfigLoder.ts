@@ -54,7 +54,7 @@ export class ConfigLoder {
       const data = fs.readFileSync(filepath, 'utf8');
       return data.split(/\r?\n/);
     } catch (error) {
-      throw new Error(`read error: ${filepath}`);
+      throw new Error(`read error: ${filepath}`, { cause: error });
     }
   }
 
@@ -82,7 +82,7 @@ export class ConfigLoder {
         ? JSON.stringify(yaml.load(content))
         : content;
     } catch (error) {
-      throw new Error(`readConfigSync error: ${error}`);
+      throw new Error(`readConfigSync error: ${error}`, { cause: error });
     }
   }
 
@@ -138,7 +138,7 @@ export class ConfigLoder {
         fs.writeFileSync(filepath, this.toJsonText(data));
       }
     } catch (error) {
-      throw new Error(`writeConfigSync error: ${error}`);
+      throw new Error(`writeConfigSync error: ${error}`, { cause: error });
     }
   }
 }

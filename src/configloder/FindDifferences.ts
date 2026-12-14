@@ -100,8 +100,9 @@ export class FindDifferences extends EventEmitter {
     }
 
     // オブジェクトの場合、キーと値をソートしてハッシュ化
+    // キーはオブジェクト内で一意なので等価判定は不要。従来の sort() と同じコードポイント順を維持する
     const childHashes = Object.keys(data)
-      .sort()
+      .sort((a, b) => (a < b ? -1 : 1))
       .reduce((tree: Record<string, HashTreeNode>, key) => {
         tree[key] = this.buildHashTree((data as Record<string, unknown>)[key]);
         return tree;
@@ -306,7 +307,8 @@ export class FindDifferences extends EventEmitter {
    * @returns {HashTreeNode} 構築されたハッシュツリー
    */
   initialize(jsonData: unknown): HashTreeNode {
-    return (this.previousHashTree = this.buildHashTree(jsonData)); // 初期ハッシュツリー構築
+    this.previousHashTree = this.buildHashTree(jsonData); // 初期ハッシュツリー構築
+    return this.previousHashTree;
   }
 
   /**

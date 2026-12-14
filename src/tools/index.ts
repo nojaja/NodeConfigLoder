@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import ConfigLoder from '../configloder/ConfigLoder';
 import Serializer from '../configloder/Serializer';
 import { Command } from 'commander';
-import PathUtil from '@nojaja/pathutil';
+import * as PathUtil from '@nojaja/pathutil';
 import * as sourceMapSupport from 'source-map-support';
 
 // デバッグ用のsourceMap設定
@@ -24,13 +24,13 @@ program.parse(process.argv);
 const options = program.opts();
 if (options.debug) console.log(options);
 
-// 入力先の絶対パス取得
+// 入力先の絶対パス取得（入力は必須・出力は既定値ありで常に文字列のため null にはならない）
 const inputPath = PathUtil.normalizeSeparator(
   PathUtil.absolutePath(options.input)
-);
+) as string;
 const outputPath = PathUtil.normalizeSeparator(
   PathUtil.absolutePath(options.output ? options.output : './')
-);
+) as string;
 
 if (options.input) console.log(`inputPath: ${inputPath}`);
 if (options.output) console.log(`outputPath: ${outputPath}`);

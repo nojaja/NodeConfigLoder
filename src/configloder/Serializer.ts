@@ -152,7 +152,7 @@ export class Serializer {
           return value;
       }
     } catch (error) {
-      throw new Error(`デシリアライズリバイバーエラー: ${error}`);
+      throw new Error(`デシリアライズリバイバーエラー: ${error}`, { cause: error });
     }
   }
 
@@ -174,7 +174,7 @@ export class Serializer {
     try {
       return JSON.parse(json, (key: string, value: unknown) => this.reviver(key, value));
     } catch (error) {
-      throw new Error(`デシリアライズエラー: ${error}`);
+      throw new Error(`デシリアライズエラー: ${error}`, { cause: error });
     }
   }
 
@@ -194,6 +194,8 @@ export class Serializer {
    */
   serializeObject(jsCode: string): unknown {
     try {
+      // 設定ファイル(JavaScript)を実行して読み込むことがこのメソッドの目的のため、動的実行は意図的
+      // eslint-disable-next-line sonarjs/code-eval
       const runCode = new Function(
         'crypto',
         `
@@ -234,9 +236,10 @@ export class Serializer {
                     }
                 `
       );
+      // eslint-disable-next-line sonarjs/code-eval -- 上記と同じ理由（設定ファイルの実行が目的）
       return runCode(this.crypto); // 設定情報jsに上記のコードを追加した状態でコードを実行する
     } catch (error) {
-      throw new Error(`シリアライズエラー: ${error}`);
+      throw new Error(`シリアライズエラー: ${error}`, { cause: error });
     }
   }
 }
