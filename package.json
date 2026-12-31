@@ -1,6 +1,6 @@
 {
   "name": "nodeconfigloder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Flexible configuration file loader with support for multiple formats including JSON, YAML, and JavaScript",
   "keywords": [
     "config",
